@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading & Grammar Practice — Geology</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F3ED;
+    --surface: #FFFFFF;
+    --orange: #D85A30;
+    --orange-dark: #A83E1C;
+    --orange-light: #FAE9E2;
+    --orange-mid: #F0997B;
+    --ink: #1C1510;
+    --ink2: #5A4A3A;
+    --ink3: #8C7A6B;
+    --border: #E8E0D6;
+    --green-ok: #2D6A2D;
+    --green-bg: #E8F5E8;
+    --red-err: #8B2020;
+    --red-bg: #FBE8E8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .page { max-width: 760px; margin: 0 auto; }
+
+  /* ---- HEADER ---- */
+  .site-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .site-header::before {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--orange);
+    margin: 0 auto 1.25rem;
+  }
+  .site-header .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.6rem;
+  }
+  .site-header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .site-header p {
+    font-size: 14px;
+    color: var(--ink3);
+    font-style: italic;
+  }
+  .meta-pills {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin-top: 1rem;
+  }
+  .meta-pill {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+    background: var(--orange-light); color: var(--orange-dark);
+    padding: 3px 12px; border-radius: 20px; border: 1px solid var(--orange-mid);
+  }
+
+  /* ---- CARD ---- */
+  .card {
+    background: var(--surface);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(28,21,16,0.06);
+  }
+
+  .card-header {
+    padding: 1rem 1.75rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--surface);
+  }
+  .ex-badge {
+    background: var(--orange);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-header-text {}
+  .card-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .card-header-text p {
+    font-size: 12px;
+    color: var(--ink3);
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .card-tag {
+    margin-left: auto;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 3px 10px; border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .tag-reading { background: #E6EEF8; color: #1A4D8F; }
+  .tag-grammar { background: var(--orange-light); color: var(--orange-dark); }
+  .tag-vocab { background: #E8F5E8; color: #2D6A2D; }
+  .tag-mixed { background: #F5EBF8; color: #5A1A7A; }
+
+  .card-body { padding: 1.5rem 1.75rem; }
+
+  /* ---- READING TEXT ---- */
+  .reading-text {
+    background: #FDFAF6;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--ink);
+  }
+  .reading-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--orange-dark);
+    margin-bottom: 0.85rem;
+    letter-spacing: 0.3px;
+  }
+  .reading-text p { margin-bottom: 0.85rem; }
+  .reading-text p:last-child { margin-bottom: 0; }
+  .reading-text mark {
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    font-weight: 600;
+    padding: 1px 3px;
+    border-radius: 3px;
+  }
+
+  /* ---- INSTRUCTIONS ---- */
+  .instr {
+    font-size: 13px;
+    color: var(--ink3);
+    font-style: italic;
+    margin-bottom: 1.1rem;
+    line-height: 1.6;
+  }
+
+  /* ---- EXERCISE ITEMS ---- */
+  .ex-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .ex-item {
+    background: #FDFAF6;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .ex-item.col { flex-direction: column; align-items: flex-start; }
+  .ex-ltr {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--orange);
+    min-width: 18px; flex-shrink: 0;
+  }
+  .ex-body { flex: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+  .hint {
+    font-size: 12px; color: var(--orange); font-style: italic;
+    font-weight: 600; white-space: nowrap;
+  }
+
+  /* ---- INPUTS ---- */
+  input[type="text"] {
+    border: none;
+    border-bottom: 2px solid var(--orange);
+    background: transparent;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    color: var(--ink);
+    padding: 1px 5px;
+    min-width: 150px;
+    outline: none;
+    transition: all 0.2s;
+  }
+  input[type="text"]:focus {
+    border-bottom-color: var(--orange-dark);
+    background: var(--orange-light);
+    border-radius: 3px 3px 0 0;
+  }
+  input[type="text"].sm  { min-width: 90px; }
+  input[type="text"].md  { min-width: 140px; }
+  input[type="text"].lg  { min-width: 200px; }
+  input[type="text"].xl  { min-width: 260px; }
+  input[type="text"].full { width: 100%; min-width: unset; margin-top: 5px; }
+  input[type="text"].ok  { border-bottom-color: var(--green-ok) !important; background: var(--green-bg) !important; border-radius: 3px 3px 0 0; }
+  input[type="text"].err { border-bottom-color: var(--red-err) !important; background: var(--red-bg) !important; border-radius: 3px 3px 0 0; }
+
+  textarea {
+    width: 100%; border: 1px solid var(--border); border-radius: 8px;
+    font-family: 'Source Serif 4', serif; font-size: 14px; color: var(--ink);
+    padding: 0.7rem 1rem; resize: vertical; min-height: 80px; outline: none;
+    margin-top: 6px; transition: border-color 0.2s; background: #FDFAF6;
+    line-height: 1.7;
+  }
+  textarea:focus { border-color: var(--orange); background: white; }
+
+  /* ---- RADIO / MC ---- */
+  .mc-options {
+    display: flex; gap: 1.25rem; flex-wrap: wrap;
+    padding-left: 26px; margin-top: 7px;
+  }
+  .mc-option { display: flex; align-items: center; gap: 5px; font-size: 14px; cursor: pointer; }
+  .mc-option input[type="radio"] { accent-color: var(--orange); width: 15px; height: 15px; }
+
+  /* ---- WORD BANK ---- */
+  .word-bank {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    padding: 0.65rem 0.9rem;
+    background: var(--orange-light);
+    border: 1px dashed var(--orange-mid);
+    border-radius: 8px; margin-bottom: 1.1rem;
+  }
+  .wb-label { font-size: 11px; font-weight: 700; color: var(--orange-dark); width: 100%; margin-bottom: 2px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .pill {
+    background: white; border: 1px solid var(--orange-mid);
+    color: var(--orange-dark); font-size: 13px; font-weight: 600;
+    padding: 2px 11px; border-radius: 20px;
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider { border: none; border-top: 1px dashed var(--border); margin: 1.35rem 0; }
+
+  /* ---- CHECK BUTTON ---- */
+  .btn-check {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--orange); color: white;
+    border: none; border-radius: 6px;
+    padding: 7px 18px; font-size: 13px; font-weight: 600;
+    cursor: pointer; margin-top: 1rem;
+    font-family: 'Source Serif 4', serif;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.3px;
+  }
+  .btn-check:hover { background: var(--orange-dark); }
+  .btn-check:active { transform: scale(0.98); }
+
+  .score-bar {
+    display: none;
+    margin-top: 0.6rem;
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 600;
+    background: var(--green-bg);
+    border: 1px solid #97C98A;
+    color: var(--green-ok);
+  }
+  .score-bar.partial { background: #FFF6E6; border-color: #E5B84A; color: #7A5500; }
+
+  /* ---- QUOTE HIGHLIGHT (for ex 1 questions) ---- */
+  .q-block {
+    background: #FDFAF6;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem 0.75rem 1.1rem;
+    margin-bottom: 0.55rem;
+    font-size: 14px;
+  }
+  .q-block .q-text { color: var(--ink2); margin-bottom: 6px; line-height: 1.6; }
+  .q-block .q-answer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-num { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--orange); margin-right: 2px; }
+
+  /* ---- SPEAKING ---- */
+  .speak-item {
+    border-left: 3px solid var(--orange);
+    background: #FDFAF6;
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .speak-q { font-size: 14px; line-height: 1.6; margin-bottom: 3px; }
+
+  /* ---- ANSWER KEY ---- */
+  .answer-key {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 2rem 2rem;
+    margin-top: 2.5rem;
+  }
+  .answer-key h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; color: var(--orange-mid);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #333;
+  }
+  .ak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .ak-sec h4 { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--orange-mid); margin-bottom: 0.5rem; }
+  .ak-sec ol, .ak-sec ul { padding-left: 1.1rem; font-size: 13px; color: #bbb; line-height: 2.1; list-style-type: decimal; }
+  .ak-sec ol li strong { color: #f0f0f0; }
+  .ak-note { font-size: 12px; color: #777; font-style: italic; margin-top: 4px; }
+
+  @media (max-width: 580px) {
+    .card-body { padding: 1.1rem 1.1rem; }
+    .card-header { padding: 0.85rem 1.1rem; }
+    .reading-text { padding: 1.1rem 1.1rem; }
+    .ak-grid { grid-template-columns: 1fr; }
+    input[type="text"] { min-width: 110px; }
+  }
+  @media print {
+    body { background: white; }
+    .btn-check { display: none; }
+    .score-bar { display: none !important; }
+    .answer-key { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="label">Grammar Practice</div>
+    <h1>Comparatives &amp; Superlatives</h1>
+    <p>Reading comprehension and grammar exercises in geological context</p>
+    <div class="meta-pills">
+      <span class="meta-pill">Level B1</span>
+      <span class="meta-pill">Geology &amp; Environment</span>
+      <span class="meta-pill">4 Exercises</span>
+    </div>
+  </header>
+
+  <!-- ===================== EXERCISE 1 ===================== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ex-badge">1</div>
+      <div class="card-header-text">
+        <h2>Reading Comprehension</h2>
+        <p>Read the text and answer the questions using comparatives and superlatives</p>
+      </div>
+      <span class="card-tag tag-reading">Reading</span>
+    </div>
+    <div class="card-body">
+
+      <div class="reading-text">
+        <h3>🌋 The World's Most Extreme Geological Environments</h3>
+        <p>
+          Earth is home to some of the <mark>most spectacular</mark> geological environments ever recorded. Among them, the Dead Sea stands out as <mark>the deepest</mark> hypersaline lake on the planet, sitting at approximately 430 metres below sea level — <mark>far lower than</mark> any other land surface on Earth.
+        </p>
+        <p>
+          Volcanic regions also offer dramatic contrasts. Mount Etna in Sicily is <mark>more active</mark> than most volcanoes in Europe, erupting almost every year. However, Kīlauea in Hawaii is considered <mark>the most continuously active</mark> volcano on Earth, producing <mark>larger</mark> lava flows and <mark>more frequent</mark> eruptions than Etna.
+        </p>
+        <p>
+          When it comes to rock formations, the Grand Canyon in the USA reveals some of <mark>the oldest</mark> exposed rock layers on the surface — some dating back nearly two billion years. These layers are <mark>significantly older than</mark> the younger sedimentary formations found in the Amazon Basin, which were deposited <mark>more recently</mark> in geological terms.
+        </p>
+        <p>
+          For geologists, fieldwork in extreme environments is often <mark>more challenging</mark> than laboratory research, but also <mark>more rewarding</mark>. The data collected on-site tends to be <mark>richer</mark> and <mark>more reliable</mark> than data from indirect sources — making direct observation one of <mark>the most valuable</mark> tools in geological science.
+        </p>
+      </div>
+
+      <p class="instr">Answer the questions about the text. Write complete sentences using the comparative or superlative form highlighted in the text.</p>
+
+      <div class="ex-list">
+        <div class="q-block">
+          <div class="q-text"><span class="q-num">1.</span> According to the text, what makes the Dead Sea unique compared to other land surfaces?</div>
+          <div class="q-answer"><input type="text" id="r1" class="xl" placeholder="The Dead Sea is..."></div>
+        </div>
+        <div class="q-block">
+          <div class="q-text"><span class="q-num">2.</span> How does the text compare Mount Etna and Kīlauea? Which one is more active?</div>
+          <div class="q-answer"><input type="text" id="r2" class="xl" placeholder="Kīlauea is..."></div>
+        </div>
+        <div class="q-block">
+          <div class="q-text"><span class="q-num">3.</span> What does the text say about rock layers in the Grand Canyon compared to the Amazon Basin?</div>
+          <div class="q-answer"><input type="text" id="r3" class="xl" placeholder="The rock layers in the Grand Canyon are..."></div>
+        </div>
+        <div class="q-block">
+          <div class="q-text"><span class="q-num">4.</span> How does the text compare fieldwork data with data from indirect sources?</div>
+          <div class="q-answer"><input type="text" id="r4" class="xl" placeholder="Data collected on-site is..."></div>
+        </div>
+        <div class="q-block">
+          <div class="q-text"><span class="q-num">5.</span> In your own words: what is described as "the most valuable tool" in geological science? Do you agree?</div>
+          <div class="q-answer"><textarea id="r5" style="min-height:60px;" placeholder="According to the text... / In my opinion..."></textarea></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== EXERCISE 2 ===================== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ex-badge">2</div>
+      <div class="card-header-text">
+        <h2>Fill in the blanks</h2>
+        <p>Use the adjective in brackets in the correct comparative or superlative form</p>
+      </div>
+      <span class="card-tag tag-grammar">Grammar</span>
+    </div>
+    <div class="card-body">
+
+      <p class="instr">Complete each sentence with the correct form. Pay attention to whether you need a comparative (two things) or a superlative (three or more / a group).</p>
+
+      <div class="ex-list">
+        <div class="ex-item">
+          <span class="ex-ltr">A</span>
+          <div class="ex-body">Basalt is <input type="text" id="b1" placeholder="..."> than pumice because it has almost no pores. <span class="hint">(dense)</span></div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-ltr">B</span>
+          <div class="ex-body">Of all the samples collected during the expedition, this one has <input type="text" id="b2" class="lg" placeholder="..."> mineral composition. <span class="hint">(complex)</span></div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-ltr">C</span>
+          <div class="ex-body">The new GPS equipment gives us <input type="text" id="b3" class="lg" placeholder="..."> measurements than the previous model. <span class="hint">(accurate)</span></div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-ltr">D</span>
+          <div class="ex-body">In our team, Maria is <input type="text" id="b4" class="lg" placeholder="..."> geologist when it comes to reading seismic data. <span class="hint">(experienced)</span></div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-ltr">E</span>
+          <div class="ex-body">The sedimentary rock layers here are <input type="text" id="b5" placeholder="..."> than the ones we analysed last month. <span class="hint">(thin)</span></div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-ltr">F</span>
+          <div class="ex-body">This earthquake was <input type="text" id="b6" class="lg" placeholder="..."> natural disaster recorded in the region in the last century. <span class="hint">(destructive)</span></div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-ltr">G</span>
+          <div class="ex-body">The drilling results were <input type="text" id="b7" class="lg" placeholder="..."> than we expected — we found oil much earlier. <span class="hint">(good)</span></div>
+        </div>
+        <div class="ex-item">
+          <span class="ex-ltr">H</span>
+          <div class="ex-body">Working in volcanic areas is <input type="text" id="b8" class="lg" placeholder="..."> than working in sedimentary basins, but also <input type="text" id="b8b" class="lg" placeholder="...">. <span class="hint">(dangerous / rewarding)</span></div>
+        </div>
+      </div>
+      <button class="btn-check" onclick="checkEx2()">Check answers ✓</button>
+      <div id="sc2" class="score-bar"></div>
+    </div>
+  </div>
+
+  <!-- ===================== EXERCISE 3 ===================== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ex-badge">3</div>
+      <div class="card-header-text">
+        <h2>Choose the correct option</h2>
+        <p>Select the grammatically correct sentence — then explain why the other option is wrong</p>
+      </div>
+      <span class="card-tag tag-mixed">Mixed</span>
+    </div>
+    <div class="card-body">
+
+      <p class="instr">For each pair, select the correct sentence (a or b). Then write a short explanation of the mistake in the wrong sentence.</p>
+
+      <div class="ex-list">
+
+        <div class="ex-item col">
+          <div style="display:flex;gap:8px;align-items:flex-start;width:100%;">
+            <span class="ex-ltr">1</span>
+            <div>
+              <div class="mc-options" style="padding-left:0; flex-direction:column; gap:6px;">
+                <label class="mc-option"><input type="radio" name="c1" value="a"> a) "Granite is the most hard rock we tested."</label>
+                <label class="mc-option"><input type="radio" name="c1" value="b"> b) "Granite is the hardest rock we tested."</label>
+              </div>
+            </div>
+          </div>
+          <div style="padding-left:2px;width:100%;">
+            <p style="font-size:12px;color:var(--ink3);margin:6px 0 3px;font-style:italic;">Why is the other option wrong?</p>
+            <input type="text" id="why1" class="full" placeholder="Explain the mistake...">
+          </div>
+        </div>
+
+        <div class="ex-item col">
+          <div style="display:flex;gap:8px;align-items:flex-start;width:100%;">
+            <span class="ex-ltr">2</span>
+            <div>
+              <div class="mc-options" style="padding-left:0; flex-direction:column; gap:6px;">
+                <label class="mc-option"><input type="radio" name="c2" value="a"> a) "The second sample is more contaminated than the first."</label>
+                <label class="mc-option"><input type="radio" name="c2" value="b"> b) "The second sample is more contaminated that the first."</label>
+              </div>
+            </div>
+          </div>
+          <div style="padding-left:2px;width:100%;">
+            <p style="font-size:12px;color:var(--ink3);margin:6px 0 3px;font-style:italic;">Why is the other option wrong?</p>
+            <input type="text" id="why2" class="full" placeholder="Explain the mistake...">
+          </div>
+        </div>
+
+        <div class="ex-item col">
+          <div style="display:flex;gap:8px;align-items:flex-start;width:100%;">
+            <span class="ex-ltr">3</span>
+            <div>
+              <div class="mc-options" style="padding-left:0; flex-direction:column; gap:6px;">
+                <label class="mc-option"><input type="radio" name="c3" value="a"> a) "This is the most significant finding of all the expeditions."</label>
+                <label class="mc-option"><input type="radio" name="c3" value="b"> b) "This is the significantest finding of all the expeditions."</label>
+              </div>
+            </div>
+          </div>
+          <div style="padding-left:2px;width:100%;">
+            <p style="font-size:12px;color:var(--ink3);margin:6px 0 3px;font-style:italic;">Why is the other option wrong?</p>
+            <input type="text" id="why3" class="full" placeholder="Explain the mistake...">
+          </div>
+        </div>
+
+        <div class="ex-item col">
+          <div style="display:flex;gap:8px;align-items:flex-start;width:100%;">
+            <span class="ex-ltr">4</span>
+            <div>
+              <div class="mc-options" style="padding-left:0; flex-direction:column; gap:6px;">
+                <label class="mc-option"><input type="radio" name="c4" value="a"> a) "The results from Site B were more worse than from Site A."</label>
+                <label class="mc-option"><input type="radio" name="c4" value="b"> b) "The results from Site B were worse than from Site A."</label>
+              </div>
+            </div>
+          </div>
+          <div style="padding-left:2px;width:100%;">
+            <p style="font-size:12px;color:var(--ink3);margin:6px 0 3px;font-style:italic;">Why is the other option wrong?</p>
+            <input type="text" id="why4" class="full" placeholder="Explain the mistake...">
+          </div>
+        </div>
+
+        <div class="ex-item col">
+          <div style="display:flex;gap:8px;align-items:flex-start;width:100%;">
+            <span class="ex-ltr">5</span>
+            <div>
+              <div class="mc-options" style="padding-left:0; flex-direction:column; gap:6px;">
+                <label class="mc-option"><input type="radio" name="c5" value="a"> a) "The deeper we drill, the hotter the temperature gets."</label>
+                <label class="mc-option"><input type="radio" name="c5" value="b"> b) "The more deep we drill, the more hot the temperature gets."</label>
+              </div>
+            </div>
+          </div>
+          <div style="padding-left:2px;width:100%;">
+            <p style="font-size:12px;color:var(--ink3);margin:6px 0 3px;font-style:italic;">Why is the other option wrong?</p>
+            <input type="text" id="why5" class="full" placeholder="Explain the mistake...">
+          </div>
+        </div>
+
+      </div>
+      <button class="btn-check" onclick="checkEx3()">Check answers ✓</button>
+      <div id="sc3" class="score-bar"></div>
+    </div>
+  </div>
+
+  <!-- ===================== EXERCISE 4 ===================== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="ex-badge">4</div>
+      <div class="card-header-text">
+        <h2>Free Production — Writing &amp; Speaking</h2>
+        <p>Use comparatives and superlatives naturally in your own sentences</p>
+      </div>
+      <span class="card-tag tag-vocab">Writing</span>
+    </div>
+    <div class="card-body">
+
+      <p class="instr">Answer each question with 2–3 complete sentences. You <strong>must</strong> use at least one comparative or superlative in each answer. There are no wrong answers here — focus on using the grammar correctly.</p>
+
+      <div class="speak-item">
+        <p class="speak-q"><strong>1.</strong> Think about the geological environments mentioned in the reading text (Dead Sea, volcanoes, Grand Canyon). Which one would you most like to study professionally, and why? Compare it with one other environment.</p>
+        <textarea placeholder="I would most like to study... because it is more... than... / It is also the most..."></textarea>
+      </div>
+
+      <div class="speak-item">
+        <p class="speak-q"><strong>2.</strong> Compare two types of rocks you work with (e.g. igneous, sedimentary, metamorphic). Which is more useful in your field? Which is the hardest to analyse?</p>
+        <textarea placeholder="In my work, I find that... is more... than... / The most difficult rock to analyse is..."></textarea>
+      </div>
+
+      <div class="speak-item">
+        <p class="speak-q"><strong>3.</strong> The text says fieldwork is "more challenging but also more rewarding" than lab work. Do you agree? Give examples from your own experience.</p>
+        <textarea placeholder="I agree / disagree because in my experience, fieldwork is... / The most challenging part is..."></textarea>
+      </div>
+
+      <div class="speak-item">
+        <p class="speak-q"><strong>4.</strong> Look at this sentence from the text: <em>"The deeper we drill, the hotter the temperature gets."</em> Write TWO similar sentences about geology or your work using the same <strong>the + comparative… the + comparative</strong> structure.</p>
+        <textarea placeholder="The longer the core sample, the... / The more data we collect, the..."></textarea>
+      </div>
+
+      <hr class="divider">
+
+      <p class="instr" style="margin-bottom:0.75rem;">🌟 <strong>Bonus challenge:</strong> Write a short paragraph (4–6 sentences) about a geological site or project you know, comparing it to another. Use at least <strong>3 comparatives</strong> and <strong>2 superlatives</strong>.</p>
+      <textarea style="min-height:120px;" placeholder="Write your paragraph here. Include vocabulary like: more significant, the deepest, higher concentration, the most challenging, better results, older formations..."></textarea>
+
+    </div>
+  </div>
+
+  <!-- ANSWER KEY -->
+  <div class="answer-key">
+    <h2>Answer Key — Teacher's Reference</h2>
+    <div class="ak-grid">
+
+      <div class="ak-sec">
+        <h4>Exercise 1 — Reading (suggested answers)</h4>
+        <ol>
+          <li>The Dead Sea is <strong>far lower than</strong> any other land surface / <strong>the deepest</strong> hypersaline lake</li>
+          <li>Kīlauea is <strong>the most continuously active</strong> volcano / <strong>more active</strong> than Etna</li>
+          <li>The Grand Canyon layers are <strong>significantly older than</strong> those in the Amazon Basin</li>
+          <li>On-site data is <strong>richer and more reliable</strong> than data from indirect sources</li>
+          <li>Open answer — direct observation / accept any well-formed response</li>
+        </ol>
+        <p class="ak-note">Accept paraphrases that maintain the comparative/superlative structure.</p>
+      </div>
+
+      <div class="ak-sec">
+        <h4>Exercise 2 — Fill in the blanks</h4>
+        <ol type="A">
+          <li><strong>denser</strong></li>
+          <li><strong>the most complex</strong></li>
+          <li><strong>more accurate</strong></li>
+          <li><strong>the most experienced</strong></li>
+          <li><strong>thinner</strong></li>
+          <li><strong>the most destructive</strong></li>
+          <li><strong>better</strong></li>
+          <li><strong>more dangerous</strong> / <strong>more rewarding</strong></li>
+        </ol>
+      </div>
+
+      <div class="ak-sec">
+        <h4>Exercise 3 — Correct sentences</h4>
+        <ol>
+          <li><strong>b)</strong> — "hard" is a 1-syllable adjective → use <em>-est</em>, not <em>most</em></li>
+          <li><strong>a)</strong> — comparatives use <em>than</em>, not <em>that</em></li>
+          <li><strong>a)</strong> — "significant" has 3 syllables → use <em>most</em>, not <em>-est</em></li>
+          <li><strong>b)</strong> — "worse" is already comparative; <em>more worse</em> is a double comparative</li>
+          <li><strong>a)</strong> — "deep" and "hot" are 1-syllable adjectives → use <em>-er</em> form in the <em>the…the</em> structure</li>
+        </ol>
+      </div>
+
+      <div class="ak-sec">
+        <h4>Exercise 4 — Free production</h4>
+        <p class="ak-note">Open answers. Evaluate for:</p>
+        <ul style="list-style:disc;">
+          <li>Correct comparative/superlative formation</li>
+          <li>Correct use of <em>than</em> in comparatives</li>
+          <li>Correct use of <em>the</em> before superlatives</li>
+          <li>Q4: <em>the + comparative… the + comparative</em> structure</li>
+          <li>Bonus: minimum 3 comparatives + 2 superlatives</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- end page -->
+
+<script>
+  function norm(s){ return s.trim().toLowerCase().replace(/\s+/g,' '); }
+
+  /* EXERCISE 2 */
+  const ans2 = {
+    b1: ['denser'],
+    b2: ['the most complex'],
+    b3: ['more accurate'],
+    b4: ['the most experienced'],
+    b5: ['thinner'],
+    b6: ['the most destructive'],
+    b7: ['better'],
+    b8: ['more dangerous'],
+    b8b: ['more rewarding']
+  };
+  function checkEx2(){
+    let ok=0, total=Object.keys(ans2).length;
+    for(const [id,acc] of Object.entries(ans2)){
+      const el=document.getElementById(id);
+      if(!el) continue;
+      const v=norm(el.value);
+      if(!v){ el.className=el.className.replace(/ ?(ok|err)/g,''); continue; }
+      const c=acc.includes(v);
+      el.className=el.className.replace(/ ?(ok|err)/g,'')+(c?' ok':' err');
+      if(c) ok++;
+    }
+    showScore('sc2', ok, total);
+  }
+
+  /* EXERCISE 3 */
+  const ans3 = { c1:'b', c2:'a', c3:'a', c4:'b', c5:'a' };
+  function checkEx3(){
+    let ok=0;
+    for(const [name,ans] of Object.entries(ans3)){
+      const sel=document.querySelector('input[name="'+name+'"]:checked');
+      if(sel && sel.value===ans) ok++;
+    }
+    showScore('sc3', ok, 5);
+  }
+
+  function showScore(id, ok, total){
+    const bar=document.getElementById(id);
+    bar.style.display='block';
+    if(ok===total){
+      bar.className='score-bar';
+      bar.textContent=ok+' / '+total+' correct — 🎉 Perfect!';
+    } else {
+      bar.className='score-bar partial';
+      bar.textContent=ok+' / '+total+' correct — keep trying!';
+    }
+  }
+</script>
+</body>
+</html>
